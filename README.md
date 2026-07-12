@@ -24,5 +24,4 @@ Drop any basic plain text file (.txt) or single/multi-page text-based PDF (.pdf)
 
 Execute the codebase via Python's module path flag (-m). This resolves the src/ reference structure perfectly without dependency resolution headaches:
 
-`export PYTHONPATH=src`
-`python3 -m rag_app.main`
+- Run as one command: `export PYTHONPATH=src ; python3 -m rag_app.main`

@@ -15,10 +15,14 @@ def run_rag_inference(query: str, collection, api_key: str) -> str:
     
     # 2. Structure System Instructions with Context Boundaries
     system_prompt = (
-        "You are an elite research assistant. Answer the user's question explicitly "
-        "using ONLY the provided context snippets below. If the text does not contain "
-        "the answer, respond clearly with: 'I cannot find the answer within the uploaded docs.'\n\n"
-        f"CONTEXT CORES:\n{retrieved_context}"
+        "You are an elite research assistant. Answer the user's question using ONLY "
+        "the provided context snippets below. Synthesize and rephrase the information "
+        "in your own words — do NOT copy sentences verbatim from the context. "
+        "Combine related points into a coherent, natural-sounding answer while "
+        "preserving the original meaning and all factual details. "
+        "If the context does not contain the answer, respond clearly with: "
+        "'I cannot find the answer within the uploaded docs.'\n\n"
+        f"CONTEXT:\n{retrieved_context}"
     )
     
     # 3. Call Chat Completions API
@@ -28,7 +32,7 @@ def run_rag_inference(query: str, collection, api_key: str) -> str:
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": query}
         ],
-        temperature=0.1
+        temperature=0.4
     )
     
     return response.choices[0].message.content
